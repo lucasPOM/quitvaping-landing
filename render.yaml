@@ -1,0 +1,38 @@
+# Render Blueprint for this kit when the kit folder is its own repo. Do not deploy until Lucas approves.
+services:
+  - type: web
+    name: quitvaping-landing
+    runtime: static
+    buildCommand: echo "static site, no build"
+    staticPublishPath: ./site
+    domains:
+      - getquitvaping.com   # Render adds www.getquitvaping.com automatically and redirects it
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800
+    routes:
+      - type: redirect
+        source: /tt
+        destination: /?utm_source=tiktok&utm_medium=organic&utm_campaign=quitvaping_gate1
+      - type: redirect
+        source: /ig
+        destination: /?utm_source=instagram&utm_medium=organic&utm_campaign=quitvaping_gate1
+      - type: redirect
+        source: /pin
+        destination: /?utm_source=pinterest_org&utm_medium=organic&utm_campaign=quitvaping_gate1
+      - type: redirect
+        source: /q
+        destination: /?utm_source=quora&utm_medium=organic&utm_campaign=quitvaping_gate1
+      - type: redirect
+        source: /f
+        destination: /?utm_source=friends&utm_medium=referral&utm_campaign=quitvaping_gate1

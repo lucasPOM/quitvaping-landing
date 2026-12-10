@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>What is vaping costing you? Free vape spend calculator</title>
+<meta name="description" content="Free vape spend calculator: see what vaping costs you a week, a year and in five years. Then get a quit plan app with a step down schedule, craving timer and money saved counter. For adults 18+.">
+<meta property="og:title" content="What is vaping costing you?">
+<meta property="og:description" content="A free 20 second calculator. See your number, then see what it buys instead.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="theme-color" content="#0F2E2A">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./"><i aria-hidden="true">Q</i>Quit Vaping</a>
+  <span class="badge">For adults 18+</span>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Free calculator</div>
+      <h1 id="headline">What is vaping costing you?</h1>
+      <p class="lede">Do the 20 second math. Then get a quit plan app that steps you down week by week and shows the money you keep.</p>
+
+    <div class="calc" id="calc">
+      <div>
+        <label>What do you use?</label>
+        <div class="seg" id="kind">
+          <button type="button" aria-pressed="true" data-kind="disposable">Disposables</button>
+          <button type="button" aria-pressed="false" data-kind="pod">Pods</button>
+          <button type="button" aria-pressed="false" data-kind="bottle">Bottles</button>
+        </div>
+      </div>
+      <div class="field"><span id="unitLabel">Disposables a week</span><div class="step"><button type="button" data-step="qty" data-d="-1" aria-label="fewer">-</button><input id="qty" inputmode="decimal" value="2" aria-label="How many a week"><button type="button" data-step="qty" data-d="1" aria-label="more">+</button></div></div>
+      <div class="field"><span>Price each ($)</span><div class="step"><button type="button" data-step="price" data-d="-1" aria-label="lower price">-</button><input id="price" inputmode="decimal" value="15" aria-label="Price each in dollars"><button type="button" data-step="price" data-d="1" aria-label="higher price">+</button></div></div>
+      <div class="result" aria-live="polite">
+        <div class="big" id="yearly">$1,560</div>
+        <div class="sub">a year on vaping</div>
+        <div class="grid">
+          <div><b id="weekly">$30</b>a week</div>
+          <div><b id="monthly">$130</b>a month</div>
+          <div><b id="five">$7,800</b>in 5 years</div>
+        </div>
+      </div>
+      <div class="instead"><h3>What that buys instead</h3><ul id="instead"></ul></div>
+      <div class="row">
+        <button class="btn mint" type="button" id="shareCard" data-cta="calc_share_card">Share my number</button>
+        <button class="btn ghost" type="button" id="buddy" data-cta="calc_buddy">Send to a friend who vapes</button>
+      </div>
+      <p class="fine">Your numbers stay in your browser. We never see them.</p>
+    </div>
+    </div>
+    <div>
+      <div class="phones" aria-hidden="false">
+        <img src="assets/screen1.webp" alt="Quit Vaping app: set your baseline and get a step down plan" width="424" height="872">
+        <img src="assets/screen2.webp" alt="Quit Vaping app: days vape free, money saved and a craving button" width="424" height="872">
+        <img src="assets/screen3.webp" alt="Quit Vaping lock screen widget with days and dollars" width="424" height="872">
+      </div>
+    </div>
+  </div>
+
+  <div class="join" id="join">
+    <h2>Get the quit plan app first</h2>
+    <p class="lede" style="margin-bottom:14px">iPhone app, coming in January. Join and we'll also email you a free 30 day quit challenge plan on January 1.</p>
+    <form class="wl" data-waitlist novalidate>
+      <label class="sr" for="email1">Email</label>
+      <input id="email1" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required>
+      <label class="check"><input type="checkbox" id="adult" required> I'm 18 or older</label>
+      <button class="btn" type="submit" data-cta="join_submit">Join the list</button>
+      <p class="form-msg" aria-live="polite"></p>
+      <p class="fine">One email when it opens, the Jan 1 challenge plan, and a few updates. Unsubscribe anytime.</p>
+    </form>
+    <div id="done" class="done" hidden>
+      <h3>You're on the list.</h3>
+      <p data-position>You are on the list.</p>
+      <p>Quitting with a friend is easier. Send them the calculator.</p>
+      <div class="row">
+        <button class="btn" type="button" id="buddy2">Invite a quit buddy</button>
+        <a class="btn" href="#" data-testflight hidden>Try the beta on TestFlight</a>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>What the app does</h2>
+    <div class="features">
+      <div class="feature"><h3>A step down plan</h3><p>Tell it how much you vape now. It sets a weekly plan to zero on a date you pick.</p></div>
+      <div class="feature"><h3>A craving button</h3><p>Tap and hold for a 3 minute timer and breathing when a craving hits.</p></div>
+      <div class="feature"><h3>Money you keep</h3><p>Days vape free and dollars saved on your Lock Screen, every time you look.</p></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Pricing at launch</h2>
+    <p class="lede">The calculator stays free. The full plan, craving tools and widgets are in the app.</p>
+    <div class="prices">
+      <button class="price" type="button" data-price="yearly_49.99"><span><b>Yearly</b><small>7 days free, then $49.99 a year</small></span><b>$0.96/wk</b></button>
+      <button class="price" type="button" data-price="monthly_7.99"><span><b>Monthly</b><small>$7.99 a month</small></span><b>$7.99</b></button>
+    </div>
+    <div class="founding" id="founding"><b>The app isn't out yet.</b> Join the list and you'll get an early member price when it opens in January.
+      <div style="margin-top:10px"><a class="btn mint" href="#join" data-cta="price_to_join">Join the list</a></div></div>
+  </section>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <details><summary>Is this medical advice?</summary><p>No. Quit Vaping is a habit and money tracker. It is not a treatment or medical device. If you want medical help, talk to a doctor.</p></details>
+    <details><summary>Do you see my numbers?</summary><p>No. The calculator runs in your browser. In the app, your plan and logs stay on your phone.</p></details>
+    <details><summary>Who is it for?</summary><p>Adults 18 and older who want to vape less or stop, and see the money add up.</p></details>
+  </section>
+
+  <div class="help">Free support is also available: call 1-800-QUIT-NOW (1-800-784-8669), free and confidential, in the US.</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Quit Vaping is made by TrimVi LLC, 345 Harrison Avenue 1017, Boston, MA 02118. For adults 18+. Not medical advice.</p>
+    <p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:hello@getquitvaping.com">Contact: hello@getquitvaping.com</a></p>
+    <p>Privacy note: we use PostHog to count visits and signups and ad tags from Reddit and Microsoft to measure our ads. Ad tags never get your calculator numbers. We store your email only to tell you when the app opens and to send the challenge plan you asked for. We never sell it.</p>
+  </div>
+</footer>
+<script src="kit.js"></script>
+<script src="calc.js"></script>
+</body>
+</html>
