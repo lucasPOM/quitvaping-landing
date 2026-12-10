@@ -1,5 +1,5 @@
 /* Test kit runtime: analytics, UTM capture, waitlist, share.
-   Shared by every TrimVi landing page. No build step. Reads window.KIT_CONFIG from config.js. */
+   Shared by every landing page. No build step. Reads window.KIT_CONFIG from config.js. */
 (function () {
   var C = window.KIT_CONFIG || {};
   var APP = C.APP || 'unknown';
