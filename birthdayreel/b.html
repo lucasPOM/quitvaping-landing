@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A clip for a birthday film</title>
+    <style>
+      :root { color-scheme: light; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Georgia, "Iowan Old Style", serif; background: #f6f3ee; color: #1c1915; }
+      a { color: inherit; }
+      button, input, textarea { font: inherit; }
+      .wrap { max-width: 440px; margin: 0 auto; padding: 24px 18px 48px; }
+      .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border-radius: 999px; border: 0; background: #1a1814; color: white; font-weight: 700; width: 100%; }
+      .btn[disabled] { opacity: 0.5; }
+      .muted { color: #6e675e; }
+      .stack { display: flex; flex-direction: column; gap: 12px; }
+      .preview-note { background: #fff4d6; border: 1px solid #e8d28a; border-radius: 12px; padding: 8px 12px; font-size: 14px; }
+      h1 { margin: 0; }
+    </style>
+    <script src="./mock-api.js"></script>
+  </head>
+  <body>
+    <main class="wrap stack" id="app"></main>
+    <script>
+      var params = new URLSearchParams(location.search);
+      var code = params.get("code") || "";
+      var app = document.getElementById("app");
+      function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+      var reel = code ? window.BirthdayReelDemo.byContributor(code) : null;
+      if (!reel) {
+        app.innerHTML = '<h1>That film link is not here.</h1><p class="muted">Ask the organizer for a new link from BirthdayReel.</p>' +
+          '<p class="preview-note">Browser preview: friend links only work in the same browser where the reel was created, because the demo keeps data on this device.</p>';
+      } else {
+        app.innerHTML =
+          '<p class="muted">BirthdayReel · no app needed · no charge</p>' +
+          '<h1>A clip for ' + esc(reel.honoree) + '</h1>' +
+          '<div class="stack">' +
+          '<p class="muted">Friends record for free. Only the organizer can buy HD.</p>' +
+          '<label><input type="checkbox" id="accepted" /> I agree to the terms, and I want this clip in ' + esc(reel.honoree) + '\'s film. A red dot shows while the camera is on. Contact lucas@trimvi.co.</label>' +
+          '<div style="position:relative;background:#111;border-radius:24px;overflow:hidden;min-height:280px">' +
+          '<video id="live" muted playsinline style="width:100%;min-height:280px;object-fit:cover"></video>' +
+          '<div id="rec" style="display:none;position:absolute;top:12px;right:12px;background:#ff3b30;color:white;border-radius:999px;padding:6px 10px">REC 0s</div>' +
+          '<p style="position:absolute;left:16px;right:16px;top:16px;color:white;margin:0">' + esc(reel.prompt) + '</p>' +
+          '</div>' +
+          '<button class="btn" type="button" id="record">Record 5 seconds</button>' +
+          '<p class="muted">If the camera does nothing, this page is inside another app. Open it in Safari, or upload a file instead.</p>' +
+          '<label>Upload a video<input type="file" id="file" accept="video/*" /></label>' +
+          '<div class="stack" id="previewBox" style="display:none"><p>Preview. Nothing is sent until you tap send.</p>' +
+          '<video id="preview" controls playsinline style="width:100%;border-radius:16px;background:#111"></video></div>' +
+          '<input id="name" placeholder="Your first name" />' +
+          '<button class="btn" type="button" id="send" disabled>Send this clip</button>' +
+          '<p id="status"></p>' +
+          '<p class="preview-note">Browser preview: the clip is counted on the organizer screen, but the video itself is not uploaded anywhere.</p>' +
+          '</div>';
+
+        var accepted = document.getElementById("accepted");
+        var live = document.getElementById("live");
+        var rec = document.getElementById("rec");
+        var recordBtn = document.getElementById("record");
+        var previewBox = document.getElementById("previewBox");
+        var preview = document.getElementById("preview");
+        var sendBtn = document.getElementById("send");
+        var status = document.getElementById("status");
+        var blob = null, recording = false, seconds = 0, timer = null;
+
+        function setStatus(t) { status.textContent = t || ""; }
+        function stage(next) {
+          blob = next;
+          previewBox.style.display = "flex";
+          preview.src = URL.createObjectURL(next);
+          sendBtn.disabled = false;
+        }
+        recordBtn.onclick = async function () {
+          if (!accepted.checked) { setStatus("Accept the terms first. The camera stays off until you do."); return; }
+          try {
+            var stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+            live.srcObject = stream;
+            await live.play();
+            var mime = MediaRecorder.isTypeSupported("video/mp4") ? "video/mp4" : "video/webm";
+            var recorder = new MediaRecorder(stream);
+            var chunks = [];
+            recorder.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
+            recorder.onstop = function () {
+              stream.getTracks().forEach(function (t) { t.stop(); });
+              stage(new Blob(chunks, { type: mime }));
+              recording = false; clearInterval(timer); rec.style.display = "none";
+              recordBtn.disabled = false; recordBtn.textContent = "Record 5 seconds";
+            };
+            recorder.start(1000);
+            recording = true; seconds = 0; rec.style.display = "block"; rec.textContent = "REC 0s";
+            recordBtn.disabled = true; recordBtn.textContent = "Recording";
+            timer = setInterval(function () { seconds++; rec.textContent = "REC " + seconds + "s"; }, 1000);
+            setTimeout(function () { if (recorder.state === "recording") recorder.stop(); }, 5000);
+          } catch (e) {
+            setStatus("The camera did not start. If you opened this inside Instagram or TikTok, use the button below to open Safari, or upload a video file.");
+          }
+        };
+        document.getElementById("file").onchange = function (e) { var f = e.target.files && e.target.files[0]; if (f) stage(f); };
+        sendBtn.onclick = async function () {
+          if (!blob) return;
+          if (!accepted.checked) { setStatus("Accept the terms before you send."); return; }
+          var form = new FormData();
+          form.set("name", document.getElementById("name").value || "Friend");
+          form.set("acceptedTerms", "yes");
+          form.set("uploaderToken", deviceToken());
+          form.set("file", blob, "clip.webm");
+          var response = await fetch("/api/birthdayreel/contribute/" + code + "/clips", { method: "POST", body: form });
+          var body = await response.json();
+          setStatus(body.error || "Sent. You can close this page. You do not need the app, and you are not charged.");
+          if (response.ok) { sendBtn.disabled = true; sendBtn.textContent = "Sent"; }
+        };
+      }
+      function deviceToken() {
+        var key = "birthdayreel-device";
+        var existing = localStorage.getItem(key);
+        if (existing && existing.length >= 16) return existing;
+        var b = new Uint8Array(16); crypto.getRandomValues(b);
+        var t = Array.prototype.map.call(b, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+        localStorage.setItem(key, t);
+        return t;
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Birthday film</title>
+    <style>
+      :root { color-scheme: light; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Georgia, "Iowan Old Style", serif; background: #f6f3ee; color: #1c1915; }
+      button, input { font: inherit; }
+      .wrap { max-width: 440px; margin: 0 auto; padding: 24px 18px 48px; }
+      .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border-radius: 999px; border: 0; background: #1a1814; color: white; font-weight: 700; width: 100%; }
+      .muted { color: #6e675e; }
+      .stack { display: flex; flex-direction: column; gap: 12px; }
+      .preview-note { background: #fff4d6; border: 1px solid #e8d28a; border-radius: 12px; padding: 8px 12px; font-size: 14px; }
+      h1 { margin: 0; }
+    </style>
+    <script src="./mock-api.js"></script>
+  </head>
+  <body>
+    <main class="wrap stack">
+      <p class="muted">BirthdayReel</p>
+      <h1 id="title">Happy birthday, them</h1>
+      <p id="error" style="display:none"></p>
+      <video id="video" controls playsinline style="display:none;width:100%;border-radius:24px;background:#111" src="./demo-reel.mp4"></video>
+      <p>Plays on any phone from this link. No app needed.</p>
+      <form class="stack" id="report">
+        <label>Report this film<input id="reason" placeholder="What is wrong?" /></label>
+        <button class="btn" type="submit">Send report</button>
+      </form>
+      <p id="sent" style="display:none"></p>
+      <p class="muted">Contact lucas@trimvi.co. TrimVi LLC, 345 Harrison Avenue 1017, Boston, MA 02118.</p>
+      <p class="preview-note" id="demoNote" style="display:none">Browser preview: this is a sample film made from demo clips. The real stitching server is not connected here.</p>
+    </main>
+    <script>
+      var code = new URLSearchParams(location.search).get("code") || "";
+      fetch("/api/birthdayreel/watch/" + code).then(function (r) { return r.json().then(function (b) { return { ok: r.ok, b: b }; }); }).then(function (x) {
+        if (!x.ok) { var e = document.getElementById("error"); e.style.display = "block"; e.textContent = x.b.error || "This film is not ready."; return; }
+        document.getElementById("title").textContent = "Happy birthday, " + (x.b.honoree || "them");
+        if (x.b.ready) { document.getElementById("video").style.display = "block"; document.getElementById("demoNote").style.display = "block"; }
+      });
+      document.getElementById("report").onsubmit = function (ev) {
+        ev.preventDefault();
+        fetch("/api/birthdayreel/watch/" + code + "/report", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ reason: document.getElementById("reason").value }) })
+          .then(function (r) { return r.json(); }).then(function (b) { var s = document.getElementById("sent"); s.style.display = "block"; s.textContent = b.error || "Report sent. Write lucas@trimvi.co if you need a person."; });
+      };
+    </script>
+  </body>
+</html>
