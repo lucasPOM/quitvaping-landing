@@ -2,10 +2,10 @@
 window.KIT_CONFIG = {
   APP: 'quitvaping',
   SITE_URL: 'https://getquitvaping.com/',
-  POSTHOG_KEY: 'phc_REPLACE_ME',
+  POSTHOG_KEY: 'phc_zPkPNoyMBfiQU8PPBxPkT8KGcc7PmqvsETM4bXPRCWzh',
   POSTHOG_HOST: 'https://us.i.posthog.com',
-  SUPABASE_URL: 'REPLACE_ME',
-  SUPABASE_ANON_KEY: 'REPLACE_ME',
+  SUPABASE_URL: 'https://wnryacfumrvmhzzxyawf.supabase.co',
+  SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InducnlhY2Z1bXJ2bWh6enh5YXdmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjU5ODIsImV4cCI6MjExMjUwMTk4Mn0.itfiK6x_95bt81DNjFCpzlA3ceketeqkeZy4ffvjUZU',
   REDDIT_PIXEL_ID: 'REPLACE_ME',     // Reddit Ads > Events Manager
   MS_UET_ID: 'REPLACE_ME',           // Microsoft Ads > Tools > UET tag
   PINTEREST_TAG_ID: '', SNAP_PIXEL_ID: '',
