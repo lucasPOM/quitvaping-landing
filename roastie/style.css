@@ -7,10 +7,10 @@ background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 18px,r
 background-attachment:fixed}
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.hero{text-align:center;padding:28px 0 36px}
+.hero{text-align:center;padding:28px 24px 36px}
 .hero img{width:min(78vw,340px);height:auto;display:block;margin:0 auto 8px;border-radius:28px}
 h1{font-size:clamp(56px,16vw,104px);line-height:.95;margin:6px 0 10px;font-weight:900;letter-spacing:-.03em}
-.pitch{font-size:clamp(20px,5.2vw,28px);font-weight:700;margin:0 auto 24px;max-width:560px}
+.pitch{font-size:clamp(19px,5vw,28px);text-wrap:balance;font-weight:700;margin:0 auto 24px;max-width:560px}
 .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:19px;padding:16px 28px;border-radius:999px}
 .btn:active{transform:translateY(1px)}
 .features{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:8px 20px 36px;max-width:520px}
