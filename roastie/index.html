@@ -23,7 +23,7 @@
 </section>
 <section class="features wrap" aria-label="What Roastie does">
 <div class="feat"><picture><source srcset="img/smug.webp" type="image/webp"><img src="img/smug.jpg" width="480" height="480" alt="Smug pig pointing at a phone" loading="lazy"></picture><p>Pick your apps. Set your limit. At the limit, your apps lock.</p></div>
-<div class="feat"><video src="img/burp.mp4" poster="img/burp.jpg" width="480" height="480" autoplay muted loop playsinline aria-label="Pig burping at a phone"></video><img class="still" src="img/burp.jpg" width="480" height="480" alt="Pig burping at a phone" style="display:none"><p>After that, you can snooze if you absolutely need to, but it will cost you.</p></div>
+<div class="feat"><div class="fartbox"><video id="fart" src="img/fart.mp4" poster="img/fart.jpg" width="480" height="480" autoplay muted loop playsinline aria-label="Pig farting out social media app logos"></video><img class="still" src="img/fart.jpg" width="480" height="480" alt="Pig farting" style="display:none"><span class="gas-logo" aria-hidden="true"><img src="img/logos/tiktok.svg" alt="" width="20" height="20"></span><span class="gas-logo" aria-hidden="true"><img src="img/logos/instagram.svg" alt="" width="20" height="20"></span><span class="gas-logo" aria-hidden="true"><img src="img/logos/youtube.svg" alt="" width="20" height="20"></span><span class="gas-logo" aria-hidden="true"><img src="img/logos/x.svg" alt="" width="20" height="20"></span><span class="gas-logo snap" aria-hidden="true"><img src="img/logos/snapchat.svg" alt="" width="20" height="20"></span></div><p>After that, you can snooze if you absolutely need to, but it will cost you.</p></div>
 <div class="feat"><picture><source srcset="img/shades.webp" type="image/webp"><img src="img/shades.jpg" width="480" height="480" alt="Pig in sunglasses holding a phone" loading="lazy"></picture><p>We will also roast you.<br><span style="white-space:nowrap">Negative reinforcement FTW.</span><br>Oink oink.</p></div>
 </section>
 </main>
@@ -31,5 +31,16 @@
 <a href="privacy">Privacy</a> <a href="support">Support</a>
 <p>&copy; 2026 TrimVi LLC</p>
 </footer>
+<script>
+(function(){var v=document.getElementById('fart');if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var L=[].slice.call(document.querySelectorAll('.gas-logo'));
+var path=[[48,-24,10],[-30,-58,-14],[20,-96,18],[52,-74,-8],[-6,-30,6]];
+function f(){var t=v.currentTime;L.forEach(function(el,i){var s=2.0+i*.22,p=(t-s)/1.9;
+if(p<0||p>1){el.style.opacity=0;return}
+var d=path[i],e=1-Math.pow(1-p,2),sc=.35+.65*Math.min(p*4,1),w=Math.sin(p*9+i)*3;
+el.style.opacity=p<.12?p/.12:(p>.7?(1-p)/.3:1);
+el.style.transform='translate('+(d[0]*e+w)+'px,'+(d[1]*e)+'px) rotate('+(d[2]*e)+'deg) scale('+sc+')'});
+requestAnimationFrame(f)}requestAnimationFrame(f)})();
+</script>
 </body>
 </html>

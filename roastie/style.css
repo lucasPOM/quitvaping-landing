@@ -31,4 +31,10 @@ footer a{margin:0 10px}
 .feat{flex-direction:column;text-align:center;padding:22px 18px}
 .feat img,.feat video{width:200px;height:200px}
 }
-@media (prefers-reduced-motion:reduce){.feat video{display:none}.feat .still{display:block!important}}
+.fartbox{position:relative;width:180px;height:180px;flex:none}
+.fartbox video,.fartbox .still{width:180px;height:180px}
+.gas-logo{position:absolute;left:78%;top:58%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(150,170,90,.55),0 2px 6px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;will-change:transform,opacity}
+.gas-logo img{width:20px!important;height:20px!important;border-radius:0!important}
+.gas-logo.snap{background:#FFFC00}
+@media (min-width:1060px){.fartbox,.fartbox video,.fartbox .still{width:200px;height:200px}}
+@media (prefers-reduced-motion:reduce){.feat video{display:none}.gas-logo{display:none}.feat .still{display:block!important}}
